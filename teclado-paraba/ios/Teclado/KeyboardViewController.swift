@@ -212,9 +212,15 @@ final class KeyboardViewController: UIInputViewController {
 
     private func translate(_ text: String) async {
         if Task.isCancelled { return }
-        let result = try? await toEnglish.translate(text).targetText
-        if Task.isCancelled { return }
-        if let result { showEnglish(result) } else { showHint("No se pudo traducir") }
+        do {
+            let result = try await toEnglish.translate(text).targetText
+            if !Task.isCancelled { showEnglish(result) }
+        } catch {
+            if Task.isCancelled { return }
+            // El código permite diagnosticar fallas desde una captura; no incluye el texto escrito.
+            let e = error as NSError
+            showHint("No se pudo traducir (\(e.domain) \(e.code))")
+        }
     }
 
     private func setWords(_ views: [UIView]) {

@@ -37,3 +37,19 @@ jobs:
         run: |
           DEVICE=$(xcrun simctl list devices available | grep -oE 'iPhone[^(]*\([0-9A-F-]{36}\)' | grep -oE '[0-9A-F-]{36}' | head -1)
           xcodebuild test -project TecladoParaba.xcodeproj -scheme Paraba -destination "id=$DEVICE" CODE_SIGNING_ALLOWED=NO
+      - name: Instalador para iPhone real (sin firma de Apple)
+        run: |
+          xcodebuild build -project TecladoParaba.xcodeproj -scheme Paraba -configuration Release \
+            -destination "generic/platform=iOS" -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+          mkdir -p build/Payload && cp -R build/Build/Products/Release-iphoneos/Paraba.app build/Payload/
+          APP=build/Payload/Paraba.app
+          # Firma local: solo deja anotados los permisos (App Group). Quien instala firma con su Apple ID.
+          codesign -f -s - --entitlements Teclado/Teclado.entitlements "$APP/PlugIns/ParabaTeclado.appex"
+          codesign -f -s - --entitlements App/Paraba.entitlements "$APP"
+          codesign -d --entitlements - "$APP/PlugIns/ParabaTeclado.appex"
+          (cd build && zip -qry paraba-sin-firmar.ipa Payload)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paraba-iphone
+          path: teclado-paraba/ios/build/paraba-sin-firmar.ipa
+          if-no-files-found: error
