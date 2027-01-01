@@ -46,6 +46,8 @@ jobs:
           # Firma local: solo deja anotados los permisos (App Group). Quien instala firma con su Apple ID.
           codesign -f -s - --entitlements Teclado/Teclado.entitlements "$APP/PlugIns/ParabaTeclado.appex"
           codesign -f -s - --entitlements App/Paraba.entitlements "$APP"
+          # Apple exige la ficha de privacidad en la app y en el teclado.
+          test -f "$APP/PrivacyInfo.xcprivacy" && test -f "$APP/PlugIns/ParabaTeclado.appex/PrivacyInfo.xcprivacy"
           codesign -d --entitlements - "$APP/PlugIns/ParabaTeclado.appex"
           (cd build && zip -qry paraba-sin-firmar.ipa Payload)
       - uses: actions/upload-artifact@v4

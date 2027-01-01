@@ -1,0 +1,43 @@
+# Teclado (carpeta teclado-paraba/ios) → TestFlight, sin Mac. Mismo método que mis-finanzas-app.
+#
+# Usa lo que ya existe en Codemagic: la integración "codemagic" (clave de App Store Connect) y el
+# certificado "misfinanzas-distribucion", que sirve para todas las apps de la cuenta.
+# Falta agregar en Code signing identities los dos perfiles nombrados abajo: uno por la app y otro
+# por el teclado, porque Apple los trata como dos programas.
+
+workflows:
+  teclado-testflight:
+    name: Teclado iPhone → TestFlight
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    working_directory: teclado-paraba/ios
+    integrations:
+      app_store_connect: codemagic
+    environment:
+      ios_signing:
+        provisioning_profiles:
+          - paraba-app
+          - paraba-teclado
+        certificates:
+          - misfinanzas-distribucion
+      xcode: latest
+    triggering:
+      events: []          # solo cuando se pide desde Codemagic
+    scripts:
+      - name: Crear el proyecto de Xcode con un número de compilación nuevo
+        script: |
+          sed -i '' "s/CURRENT_PROJECT_VERSION: \"1\"/CURRENT_PROJECT_VERSION: \"$PROJECT_BUILD_NUMBER\"/" project.yml
+          grep CURRENT_PROJECT_VERSION: project.yml
+          command -v xcodegen || brew install xcodegen
+          xcodegen generate
+      - name: Aplicar las firmas de Apple
+        script: xcode-project use-profiles
+      - name: Armar el .ipa
+        script: xcode-project build-ipa --project TecladoParaba.xcodeproj --scheme Paraba
+    artifacts:
+      - teclado-paraba/ios/build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false   # la prueba interna no necesita revisión de Apple

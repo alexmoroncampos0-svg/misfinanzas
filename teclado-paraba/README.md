@@ -38,6 +38,12 @@ cd ios && xcodegen generate && open TecladoParaba.xcodeproj
 En Xcode, elige tu equipo en *Signing & Capabilities* para `Paraba` y `ParabaTeclado`, y pulsa ▶.
 Para publicar en el App Store hace falta el Apple Developer Program (de pago).
 
+### Sin Mac: TestFlight
+
+`codemagic.yaml` (en la raíz del repositorio) arma la app y la sube a TestFlight desde Codemagic.
+Identificadores: `bo.paraba.teclado`, `bo.paraba.teclado.extension` y el grupo `group.bo.paraba.teclado`.
+No se ven en la tienda y no cambian aunque cambie el nombre de la app.
+
 ## Privacidad
 
 - El texto se traduce dentro del teléfono; no hay servidor propio ni claves de API.
