@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/raiz"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp" android:focusableInTouchMode="true">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/app_name" android:textColor="@color/acento" android:textSize="34sp" android:textStyle="bold" />
+        <TextView style="@style/Cuerpo" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/lema" />
+
+        <LinearLayout style="@style/Tarjeta" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView style="@style/Titulo" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/paso1" />
+            <TextView style="@style/Cuerpo" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/paso1_texto" />
+            <Button android:id="@+id/activar" style="@style/Boton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/paso1_boton" />
+        </LinearLayout>
+        <LinearLayout style="@style/Tarjeta" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView style="@style/Titulo" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/paso2" />
+            <TextView style="@style/Cuerpo" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/paso2_texto" />
+            <Button android:id="@+id/elegir" style="@style/Boton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/paso2_boton" />
+        </LinearLayout>
+        <LinearLayout style="@style/Tarjeta" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView style="@style/Titulo" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/paso3" />
+            <TextView android:id="@+id/estado" style="@style/Cuerpo" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/paso3_texto" />
+            <Button android:id="@+id/descargar" style="@style/Boton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/paso3_boton" />
+        </LinearLayout>
+        <LinearLayout style="@style/Tarjeta" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView style="@style/Titulo" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/prueba" />
+            <EditText android:id="@+id/prueba" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
+                android:hint="@string/prueba_pista" android:inputType="textCapSentences|textMultiLine" android:importantForAutofill="no"
+                android:textColor="@color/texto" android:textColorHint="@color/suave" />
+            <TextView style="@style/Cuerpo" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/prueba_texto" />
+        </LinearLayout>
+        <LinearLayout style="@style/Tarjeta" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView style="@style/Titulo" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/palabras" />
+            <LinearLayout android:id="@+id/repaso" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+            <LinearLayout android:id="@+id/lista" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="8dp" />
+        </LinearLayout>
+        <TextView style="@style/Cuerpo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:textSize="14sp" android:text="@string/privacidad" />
+    </LinearLayout>
+</ScrollView>

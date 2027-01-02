@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">Paraba</string>
+    <string name="subtype">Español con traducción al inglés</string>
+    <string name="lema">Escribe en español y aprende inglés mientras chateas.</string>
+    <string name="paso1">1. Activa el teclado</string>
+    <string name="paso1_texto">Enciende «Paraba» en la lista de teclados. Android mostrará un aviso que aparece con cualquier teclado que instales.</string>
+    <string name="paso1_boton">Abrir ajustes de teclado</string>
+    <string name="paso2">2. Elígelo para escribir</string>
+    <string name="paso2_texto">Selecciona «Paraba» como teclado actual.</string>
+    <string name="paso2_boton">Elegir teclado</string>
+    <string name="paso3">3. Descarga la traducción</string>
+    <string name="paso3_texto">Se descarga una sola vez (unos 30 MB). Después funciona sin internet.</string>
+    <string name="paso3_boton">Descargar</string>
+    <string name="descargando">Descargando…</string>
+    <string name="descarga_error">No se pudo descargar. Revisa tu conexión y vuelve a intentar.</string>
+    <string name="listo">Listo ✓</string>
+    <string name="prueba">Pruébalo aquí</string>
+    <string name="prueba_pista">Escribe: Nos vemos mañana</string>
+    <string name="prueba_texto">Toca una palabra en inglés para ver su significado y luego toca la ☆ para guardarla.</string>
+    <string name="palabras">Tus palabras</string>
+    <string name="palabras_vacio">Aún no guardaste palabras. Aparecerán aquí las que marques con ☆ en el teclado.</string>
+    <string name="repasar">¿Qué significa?</string>
+    <string name="ver">Ver significado</string>
+    <string name="la_se">La sabía</string>
+    <string name="no_la_se">No la sabía</string>
+    <string name="al_dia">Estás al día. No hay palabras por repasar hoy.</string>
+    <string name="borrar">Borrar</string>
+    <string name="borrar_de">Borrar %1$s</string>
+    <string name="privacidad">Tus mensajes se traducen dentro del teléfono: no se envían a ningún servidor para traducirlos. En contraseñas, correos y direcciones web la traducción se apaga. La app no guarda lo que escribes, solo las palabras que tú marcas.\n\nTraducción automática de Google Translate; puede contener errores.</string>
+    <string name="barra_inicio">Escribe y verás el inglés aquí</string>
+    <string name="barra_apagada">Traducción apagada</string>
+    <string name="barra_descargar">Toca aquí para descargar la traducción</string>
+    <string name="barra_error">No se pudo traducir</string>
+    <string name="atribucion">Google Translate</string>
+    <string name="usar_ingles">Reemplazar mi texto por el inglés, o deshacer</string>
+    <string name="alternar">Encender o apagar la traducción</string>
+</resources>

@@ -1,0 +1,63 @@
+# El proyecto de Xcode se genera con: xcodegen generate
+name: TecladoParaba
+options:
+  bundleIdPrefix: bo.paraba
+  deploymentTarget: { iOS: "26.0" }
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    DEVELOPMENT_LANGUAGE: es
+targets:
+  Paraba:
+    type: application
+    platform: iOS
+    sources: [App, Compartido]
+    dependencies: [{ target: ParabaTeclado }]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: bo.paraba.teclado, ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon } }
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Paraba
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    entitlements:
+      path: App/Paraba.entitlements
+      properties: { com.apple.security.application-groups: [group.bo.paraba.teclado] }
+  ParabaTeclado:
+    type: app-extension
+    platform: iOS
+    sources: [Teclado, Compartido]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: bo.paraba.teclado.extension, APPLICATION_EXTENSION_API_ONLY: YES } }
+    info:
+      path: Teclado/Info.plist
+      properties:
+        CFBundleDisplayName: Paraba
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: false
+            PrefersRightToLeft: false
+            PrimaryLanguage: es
+            # Solo se necesita para guardar palabras marcadas; el resto funciona sin él.
+            RequestsOpenAccess: true
+    entitlements:
+      path: Teclado/Teclado.entitlements
+      properties: { com.apple.security.application-groups: [group.bo.paraba.teclado] }
+  Pruebas:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Pruebas, Compartido]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: bo.paraba.teclado.pruebas, GENERATE_INFOPLIST_FILE: YES } }
+schemes:
+  Paraba:
+    build: { targets: { Paraba: all, Pruebas: [test] } }
+    test: { targets: [Pruebas] }

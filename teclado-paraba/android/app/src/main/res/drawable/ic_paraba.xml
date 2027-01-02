@@ -1,0 +1,9 @@
+<!-- Cabeza de paraba azul y amarilla. Zona segura del ícono adaptable: círculo central de 66 dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFC21A" android:pathData="M34,82 C34,64 40,52 54,52 C66,52 70,64 70,82 Z" />
+    <path android:fillColor="#2E9BE6" android:pathData="M32,58 C28,38 40,26 54,26 C68,26 76,36 74,50 C73,58 66,62 56,60 C46,59 40,66 36,76 C33,70 32,64 32,58 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M56,37 A10,10 0 1,0 56,57 A10,10 0 1,0 56,37 Z" />
+    <path android:fillColor="#10202E" android:pathData="M56,42.5 A3.6,3.6 0 1,0 56,49.7 A3.6,3.6 0 1,0 56,42.5 Z" />
+    <path android:fillColor="#10202E" android:pathData="M67,39 C80,38 86,48 80,62 C78,56 73,54 66,55 C69,50 69,44 67,39 Z" />
+</vector>

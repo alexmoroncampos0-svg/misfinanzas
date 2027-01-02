@@ -1,0 +1,7 @@
+*.xcodeproj/
+build/
+DerivedData/
+App/Info.plist
+App/Paraba.entitlements
+Teclado/Info.plist
+Teclado/Teclado.entitlements

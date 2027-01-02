@@ -1,0 +1,14 @@
+<resources>
+    <color name="fondo">#0E161D</color>
+    <color name="tarjeta">#19242E</color>
+    <color name="texto">#EAF1F6</color>
+    <color name="suave">#A3B4C1</color>
+    <color name="acento">#7CC0F5</color>
+    <color name="sobre_acento">#06243C</color>
+    <color name="marca">#FFC21A</color>
+    <color name="sobre_marca">#10202E</color>
+    <color name="teclado">#16202A</color>
+    <color name="tecla">#36454F</color>
+    <color name="tecla_funcion">#24313B</color>
+    <color name="tecla_presionada">#5A6D7A</color>
+</resources>

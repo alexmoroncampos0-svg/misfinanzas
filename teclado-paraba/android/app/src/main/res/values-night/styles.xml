@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Paraba" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorAccent">@color/acento</item>
+        <item name="android:windowBackground">@color/fondo</item>
+        <item name="android:statusBarColor">@color/fondo</item>
+    </style>
+</resources>
